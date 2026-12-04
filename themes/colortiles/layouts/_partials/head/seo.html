@@ -7,6 +7,9 @@
 {{- $image := site.Params.defaultOGImage | absURL -}}
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $desc }}">
+{{- if and .IsHome site.Params.googleSiteVerification }}
+<meta name="google-site-verification" content="{{ site.Params.googleSiteVerification }}">
+{{- end }}
 {{ if eq .Kind "404" -}}
 <meta name="robots" content="noindex">
 {{- else -}}
