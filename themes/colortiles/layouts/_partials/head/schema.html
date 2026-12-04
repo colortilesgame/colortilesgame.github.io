@@ -1,0 +1,23 @@
+{{- if .IsHome -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebSite" "name" site.Params.brand "url" .Permalink "inLanguage" "en" | jsonify | safeJS }}</script>
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Organization" "name" site.Params.brand "url" .Permalink "logo" ("icon-512.png" | absURL) | jsonify | safeJS }}</script>
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "WebApplication" "name" site.Params.brand "url" .Permalink "description" (.Description | default site.Params.description) "applicationCategory" "GameApplication" "operatingSystem" "Any" "browserRequirements" "Requires JavaScript" "inLanguage" "en" "isAccessibleForFree" true "offers" (dict "@type" "Offer" "price" "0" "priceCurrency" "USD") | jsonify | safeJS }}</script>
+{{- with .Params.faq -}}
+{{- $questions := slice -}}
+{{- range . -}}
+  {{- $questions = $questions | append (dict "@type" "Question" "name" .q "acceptedAnswer" (dict "@type" "Answer" "text" (.a | markdownify | plainify))) -}}
+{{- end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "FAQPage" "mainEntity" $questions | jsonify | safeJS }}</script>
+{{- end -}}
+{{- else if ne .Kind "404" -}}
+{{- $items := slice -}}
+{{- range $i, $p := .Ancestors.Reverse -}}
+  {{- $name := $p.Title -}}{{- if $p.IsHome -}}{{- $name = "Home" -}}{{- end -}}
+  {{- $items = $items | append (dict "@type" "ListItem" "position" (add $i 1) "name" $name "item" $p.Permalink) -}}
+{{- end -}}
+{{- $items = $items | append (dict "@type" "ListItem" "position" (add (len $items) 1) "name" .Title "item" .Permalink) -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $items | jsonify | safeJS }}</script>
+{{- if and .IsPage (eq .Section "guides") }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@type" "Article" "headline" .Title "description" .Description "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02") "author" (dict "@type" "Organization" "name" site.Params.author "url" ("about/" | absURL)) "publisher" (dict "@type" "Organization" "name" site.Params.brand "logo" (dict "@type" "ImageObject" "url" ("icon-512.png" | absURL))) "image" (site.Params.defaultOGImage | absURL) "mainEntityOfPage" .Permalink "inLanguage" "en" | jsonify | safeJS }}</script>
+{{- end -}}
+{{- end -}}

@@ -1,0 +1,23 @@
+{{- $brand := site.Params.brand -}}
+{{- $title := .Title -}}
+{{- if eq .Kind "404" -}}{{- $title = "Page not found" -}}{{- end -}}
+{{- if not .IsHome -}}{{- $title = printf "%s | %s" $title $brand -}}{{- end -}}
+{{- $desc := .Description | default site.Params.description -}}
+{{- if eq .Kind "404" -}}{{- $desc = "The page you asked for does not exist. Go back to the Color Tiles home page." -}}{{- end -}}
+{{- $image := site.Params.defaultOGImage | absURL -}}
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $desc }}">
+{{ if eq .Kind "404" -}}
+<meta name="robots" content="noindex">
+{{- else -}}
+<link rel="canonical" href="{{ .Permalink }}">
+<meta property="og:type" content="{{ if eq .Section "guides" }}article{{ else }}website{{ end }}">
+<meta property="og:site_name" content="{{ $brand }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $desc }}">
+<meta property="og:url" content="{{ .Permalink }}">
+<meta property="og:image" content="{{ $image }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+{{- end }}

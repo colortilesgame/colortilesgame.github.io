@@ -1,0 +1,36 @@
+{{- /* Starting board of a Slide level as an SVG, plus the same board as text.
+       Context: dict "board" (list of row strings) "alt" (text alternative).
+       Letters: "." empty, "#" blocker, "1".."6" tile, "a".."f" sticky tile of color 1..6. */ -}}
+{{- $rows := .board -}}
+{{- $names := slice "" "red" "blue" "green" "amber" "purple" "teal" -}}
+{{- $sym := slice "" "●" "▲" "■" "◆" "★" "✚" -}}
+{{- $sticky := dict "a" 1 "b" 2 "c" 3 "d" 4 "e" 5 "f" 6 -}}
+{{- $step := 44 -}}
+{{- $cols := len (split (index $rows 0) "") -}}
+<figure class="diagram diagram-level">
+<svg viewBox="0 0 {{ add (mul $cols $step) 4 }} {{ add (mul (len $rows) $step) 4 }}" role="img" aria-label="{{ .alt }}" focusable="false">
+{{- range $r, $row := $rows -}}
+{{- range $c, $ch := split $row "" -}}
+{{- $x := add (mul $c $step) 4 -}}
+{{- $y := add (mul $r $step) 4 -}}
+{{- if eq $ch "." }}<rect class="d0" x="{{ $x }}" y="{{ $y }}" width="40" height="40" rx="8"/>
+{{- else if eq $ch "#" }}<rect class="dw" x="{{ $x }}" y="{{ $y }}" width="40" height="40" rx="8"/><path class="dwx" d="M{{ add $x 11 }} {{ add $y 11 }}l18 18M{{ add $x 29 }} {{ add $y 11 }}l-18 18"/>
+{{- else }}
+{{- $color := 0 -}}{{- $ring := false -}}
+{{- if isset $sticky $ch }}{{ $color = index $sticky $ch }}{{ $ring = true }}{{ else }}{{ $color = int $ch }}{{ end -}}
+<rect class="d{{ $color }}" x="{{ $x }}" y="{{ $y }}" width="40" height="40" rx="8"/><text class="ds" x="{{ add $x 20 }}" y="{{ add $y 21 }}" text-anchor="middle" dominant-baseline="central">{{ index $sym $color }}</text>
+{{- if $ring }}<circle class="dsk" cx="{{ add $x 20 }}" cy="{{ add $y 20 }}" r="17"/>{{ end -}}
+{{- end -}}
+{{- end -}}
+{{- end }}
+</svg>
+<figcaption>Starting board. Hatched crosses are blockers. A ring around a tile marks a sticky tile.</figcaption>
+</figure>
+<details class="board-text">
+<summary>Board as text</summary>
+<ol>
+{{- range $r, $row := $rows }}
+<li>Row {{ add $r 1 }}: {{ range $c, $ch := split $row "" }}{{ if $c }}, {{ end }}{{ if eq $ch "." }}empty{{ else if eq $ch "#" }}blocker{{ else }}{{ if isset $sticky $ch }}sticky {{ index $names (index $sticky $ch) }}{{ else }}{{ index $names (int $ch) }}{{ end }}{{ end }}{{ end }}.</li>
+{{- end }}
+</ol>
+</details>

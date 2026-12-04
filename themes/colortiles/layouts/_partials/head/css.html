@@ -1,0 +1,12 @@
+{{- $core := slice
+  (resources.Get "css/tokens.css")
+  (resources.Get "css/base.css")
+  (resources.Get "css/layout.css")
+  (resources.Get "css/components.css")
+  (resources.Get "css/prose.css")
+  | resources.Concat "css/core.css" | minify -}}
+<style>{{ $core.Content | safeCSS }}</style>
+{{- with .Params.game -}}
+{{- $gcss := resources.Get (printf "games/%s/%s.css" . .) | minify -}}
+<style>{{ $gcss.Content | safeCSS }}</style>
+{{- end -}}

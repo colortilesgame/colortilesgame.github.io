@@ -1,0 +1,36 @@
+.prose p,.prose li{max-width:68ch}
+.prose li{margin-bottom:var(--space-2)}
+.prose .meta{color:var(--text-muted)}
+.below-fold{content-visibility:auto;contain-intrinsic-size:auto 700px}
+.crumbs ol{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:0 0 var(--space-4);padding:0;list-style:none;color:var(--text-muted)}
+.crumbs li+li::before{content:"/";margin-right:var(--space-2)}
+.crumbs a{display:inline-block;min-height:24px}
+.cards{display:grid;gap:var(--space-3);margin:0;padding:0;list-style:none}
+.cards li{max-width:none;margin:0;padding:var(--space-3) var(--space-4);border:1px solid var(--border);border-radius:var(--radius-m);background:var(--surface)}
+.cards h3{margin:0 0 var(--space-1);font-size:var(--fs-0)}
+.cards p{margin:0}
+.faq h3{font-size:var(--fs-0);margin:var(--space-4) 0 var(--space-1)}
+.faq p{margin:0}
+.diagram{margin:var(--space-4) 0}
+.diagram svg{display:block;width:min(100%,14rem);height:auto}
+.diagram figcaption{margin-top:var(--space-2);color:var(--text-muted);font-size:.9em}
+.d0,.dx{fill:var(--surface-2)}
+.dx{stroke:var(--primary);stroke-width:3}
+.d1{fill:var(--t1)}.d2{fill:var(--t2)}.d3{fill:var(--t3)}.d4{fill:var(--t4)}.d5{fill:var(--t5)}.d6{fill:var(--t6)}
+.hit{stroke:var(--text);stroke-width:3}
+.ds{fill:var(--surface);font-size:20px}
+.related ul{padding-left:1.2em}
+.prose table{width:100%;border-collapse:collapse;margin:var(--space-4) 0}
+.prose th,.prose td{padding:var(--space-2) var(--space-3);border:1px solid var(--border);text-align:left}
+.dw{fill:var(--text-muted)}
+.dwx{stroke:var(--surface);stroke-width:3;stroke-linecap:round;fill:none}
+.dsk{fill:none;stroke:var(--surface);stroke-width:3}
+.diagram-level svg{width:min(100%,22rem)}
+.board-text{margin:var(--space-3) 0}
+.board-text summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.levelgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(9.5rem,1fr));gap:var(--space-2);margin:0;padding:0;list-style:none}
+.levelgrid li{max-width:none;margin:0;padding:var(--space-2) var(--space-3);border:1px solid var(--border);border-radius:var(--radius-s);background:var(--surface)}
+.levelgrid a{display:block;min-height:24px;font-weight:700}
+.levelgrid span{display:block;color:var(--text-muted);font-size:.9em}
+.level-nav{display:flex;justify-content:space-between;gap:var(--space-3)}
+.level-nav a{display:inline-flex;align-items:center;min-height:44px}

@@ -1,0 +1,99 @@
+<div class="ct-modes" role="group" aria-label="Game mode">
+  <button type="button" class="btn" data-mode="classic" aria-pressed="true">Classic</button>
+  <button type="button" class="btn" data-mode="zen" aria-pressed="false">Zen</button>
+  <button type="button" class="btn" data-mode="daily" aria-pressed="false">Daily</button>
+  <button type="button" class="btn" data-mode="slide" aria-pressed="false">Slide</button>
+  <button type="button" class="btn" data-mode="sprint" aria-pressed="false">Sprint 60</button>
+  <button type="button" class="btn" data-mode="endless" aria-pressed="false">Endless</button>
+</div>
+<div class="ct-levelbar" data-ct="levelbar" hidden>
+  <button type="button" class="btn" data-ct="prev" aria-label="Previous level">←</button>
+  <button type="button" class="btn" data-ct="level" aria-haspopup="dialog">Level 1 of 30</button>
+  <button type="button" class="btn" data-ct="next" aria-label="Next level">→</button>
+</div>
+<p class="ct-info" data-ct="info">120 seconds. Clear as many tiles as you can.</p>
+<dl class="ct-hud">
+  <div><dt data-ct="l-time">Time</dt><dd data-ct="time">2:00</dd></div>
+  <div><dt data-ct="l-score">Score</dt><dd data-ct="score">0</dd></div>
+  <div><dt data-ct="l-combo">Combo</dt><dd data-ct="combo">×1.0</dd></div>
+  <div><dt data-ct="l-acc">Accuracy</dt><dd data-ct="acc">–</dd></div>
+</dl>
+<div class="ct-bar" aria-hidden="true"><span data-ct="bar"></span></div>
+<div class="ct-stage">
+  <div class="ct-board" data-ct="board" role="img" aria-label="Game board, loading">
+    {{- range seq 80 }}<i></i>{{ end -}}
+  </div>
+  <div class="ct-pause" data-ct="overlay" hidden>
+    <p>Paused</p>
+    <button type="button" class="btn" data-ct="resume">Resume</button>
+  </div>
+</div>
+<p class="ct-status" data-ct="status" role="status"><noscript>Color Tiles needs JavaScript to run.</noscript></p>
+<p class="sr-only" data-ct="live" aria-live="polite"></p>
+<div class="ct-controls ct-pad" data-ct="pad" role="group" aria-label="Slide direction" hidden>
+  <button type="button" class="btn" data-dir="L" aria-label="Slide left">←</button>
+  <button type="button" class="btn" data-dir="U" aria-label="Slide up">↑</button>
+  <button type="button" class="btn" data-dir="D" aria-label="Slide down">↓</button>
+  <button type="button" class="btn" data-dir="R" aria-label="Slide right">→</button>
+</div>
+<div class="ct-controls">
+  <button type="button" class="btn" data-ct="hint" disabled>Hint (2)</button>
+  <button type="button" class="btn" data-ct="wild" aria-pressed="false" disabled>Wild (1)</button>
+  <button type="button" class="btn" data-ct="undo" hidden disabled>Undo</button>
+  <button type="button" class="btn" data-ct="pause" disabled>Pause</button>
+</div>
+<div class="ct-controls ct-tools">
+  <button type="button" class="btn" data-ct="newgame">New game</button>
+  <button type="button" class="btn" data-ct="sound" aria-pressed="false">Sound</button>
+  <button type="button" class="btn" data-ct="opts">Settings</button>
+</div>
+
+<dialog class="ct-dialog ct-result" data-ct="result" aria-labelledby="ct-result-title">
+  <h2 id="ct-result-title" data-ct="title">Time's up!</h2>
+  <p class="ct-stars" data-ct="stars" role="img" aria-label="0 of 3 stars" hidden></p>
+  <p class="ct-final" data-ct="final">0</p>
+  <p class="ct-best" data-ct="best"></p>
+  <dl class="ct-stats" data-ct="stats"></dl>
+  <p class="ct-tip" data-ct="tip"></p>
+  <p class="ct-note" data-ct="note" hidden></p>
+  <div class="ct-actions">
+    <button type="button" class="btn" data-ct="extra" hidden>Replay</button>
+    <button type="button" class="btn" data-ct="share" hidden>Share</button>
+    <button type="button" class="btn ct-primary" data-ct="again" autofocus>Play again</button>
+  </div>
+</dialog>
+
+<dialog class="ct-dialog ct-settings" data-ct="settings" aria-labelledby="ct-settings-title">
+  <h2 id="ct-settings-title">Settings</h2>
+  <ul class="ct-options">
+    <li data-ct="row-haptic"><span id="ct-o-haptic">Vibration</span><button type="button" class="btn" role="switch" aria-checked="true" aria-labelledby="ct-o-haptic" data-ct="opt-haptic">On</button></li>
+    <li><span id="ct-o-cb">Color-blind symbols</span><button type="button" class="btn" role="switch" aria-checked="false" aria-labelledby="ct-o-cb" data-ct="opt-cb">Off</button></li>
+  </ul>
+  <p class="ct-small">Sound has its own button under the board. Light and dark theme is in the page header.</p>
+  <div class="ct-actions ct-stack">
+    <button type="button" class="btn" data-ct="opt-tutorial">Show the tutorial</button>
+    <button type="button" class="btn" data-ct="opt-clear">Clear saved data</button>
+    <button type="button" class="btn ct-primary" data-ct="opt-close">Done</button>
+  </div>
+</dialog>
+
+<dialog class="ct-dialog ct-tutorial" data-ct="tutorial" aria-labelledby="ct-tut-title">
+  <h2 id="ct-tut-title">How to play</h2>
+  <p class="ct-small" data-ct="tut-step">Step 1 of 3</p>
+  <div class="ct-board ct-mini" data-ct="tut-board" role="group" aria-label="Practice board"></div>
+  <p class="ct-tut-text" data-ct="tut-text" aria-live="polite"></p>
+  <div class="ct-actions">
+    <button type="button" class="btn" data-ct="tut-skip">Skip</button>
+    <button type="button" class="btn ct-primary" data-ct="tut-next" disabled>Next</button>
+  </div>
+</dialog>
+
+<dialog class="ct-dialog ct-levels" data-ct="levels" aria-labelledby="ct-levels-title">
+  <h2 id="ct-levels-title">Slide levels</h2>
+  <div class="ct-lv-grid" data-ct="level-grid"></div>
+  <div class="ct-actions ct-stack">
+    <button type="button" class="btn ct-primary" data-ct="level-close">Close</button>
+  </div>
+</dialog>
+{{- $levels := partial "games/color-tiles/levels-json.html" . }}
+<span hidden data-ct="data" data-levels="{{ $levels.RelPermalink }}" data-precache="{{ $levels.RelPermalink }}"></span>

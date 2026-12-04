@@ -1,0 +1,18 @@
+{{ define "main" }}
+<div class="wrap game-page">
+  <header class="game-head">
+    <h1>{{ .Params.h1 }}</h1>
+    <p class="lede">{{ .Params.lede }}</p>
+  </header>
+  {{ partial "game-shell.html" . }}
+  <div class="prose below-fold">{{ .Content }}</div>
+</div>
+{{ end }}
+
+{{ define "scripts" }}
+{{- with .Params.game -}}
+{{- $opts := dict "minify" true "target" "es2020" "format" "esm" -}}
+{{- $game := resources.Get (printf "games/%s/js/main.js" .) | js.Build $opts | fingerprint -}}
+<script type="module" src="{{ $game.RelPermalink }}" integrity="{{ $game.Data.Integrity }}"></script>
+{{- end -}}
+{{ end }}

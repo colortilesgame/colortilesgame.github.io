@@ -1,0 +1,7 @@
+{{- $slug := .Params.game -}}
+<div class="game-layout">
+  <section id="game" class="game-shell" aria-label="{{ .Params.h1 }}" data-game="{{ $slug }}">
+    {{ partial (printf "games/%s/board.html" $slug) . }}
+  </section>
+</div>
+{{ partial "ads/slot.html" (dict "id" "game_below_board") }}

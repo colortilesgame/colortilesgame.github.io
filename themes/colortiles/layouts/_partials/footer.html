@@ -1,0 +1,14 @@
+<footer class="site-footer">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <ul>
+        {{- range slice "/levels" "/about" "/contact" "/privacy-policy" "/terms" "/cookie-policy" "/editorial-policy" "/press" -}}
+          {{- with site.GetPage . }}
+        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+          {{- end -}}
+        {{- end }}
+      </ul>
+    </nav>
+    <p>© {{ now.Year }} {{ site.Params.brand }}</p>
+  </div>
+</footer>

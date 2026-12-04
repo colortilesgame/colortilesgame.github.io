@@ -1,0 +1,67 @@
+{{ define "main" }}
+{{- $data := index site.Data.levels "color-tiles" -}}
+{{- $n := int .Params.level -}}
+{{- $lv := index $data.levels (sub $n 1) -}}
+{{- $total := len $data.levels -}}
+{{- $names := slice "" "red" "blue" "green" "amber" "purple" "teal" -}}
+{{- $words := dict "U" "up" "D" "down" "L" "left" "R" "right" -}}
+<article class="wrap prose">
+  {{ partial "breadcrumb.html" . }}
+  <h1>{{ .Title }}</h1>
+  <p class="meta">Level {{ $n }} of {{ $total }} in Slide mode. Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time>.</p>
+  <p>This level has a {{ int $lv.cols }}×{{ int $lv.rows }} board with {{ int $lv.colors }} colors{{ if gt (int $lv.blockers) 0 }}, {{ int $lv.blockers }} blockers{{ end }}{{ if gt (int $lv.sticky) 0 }} and {{ int $lv.sticky }} sticky {{ if eq (int $lv.sticky) 1 }}tile{{ else }}tiles{{ end }}{{ end }}. You start with {{ int $lv.limit }} moves. Every slide costs one move, and every group of four or more tiles you clear gives two moves back. The goal is an empty board. New to the mode? Read the <a href="{{ "/guides/color-tiles-slide-mode-guide/" | relURL }}">Slide mode guide</a>.</p>
+
+  <h2>Level at a glance</h2>
+  <table>
+    <tbody>
+      <tr><th scope="row">Board</th><td>{{ int $lv.cols }}×{{ int $lv.rows }}</td></tr>
+      <tr><th scope="row">Colors</th><td>{{ int $lv.colors }}</td></tr>
+      <tr><th scope="row">Blockers</th><td>{{ int $lv.blockers }}</td></tr>
+      <tr><th scope="row">Sticky tiles</th><td>{{ int $lv.sticky }}</td></tr>
+      <tr><th scope="row">Starting moves</th><td>{{ int $lv.limit }}</td></tr>
+      <tr><th scope="row">{{ if $lv.exact }}Shortest solution{{ else }}Solution below{{ end }}</th><td>{{ int $lv.par }} slides</td></tr>
+      <tr><th scope="row">3 stars</th><td>{{ int $lv.par }} slides or fewer</td></tr>
+      <tr><th scope="row">2 stars</th><td>{{ int (index $lv.stars 0) }} slides or fewer</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Starting board</h2>
+  {{ partial "slide-diagram.html" (dict "board" $lv.board "alt" (printf "Starting board of Slide level %d, a %d by %d grid with %d colors." $n (int $lv.cols) (int $lv.rows) (int $lv.colors))) }}
+
+  <h2>Solution</h2>
+  <p>{{ if $lv.exact }}This is the shortest possible solution: a search of every reachable board found nothing shorter.{{ else }}This solution was found by a computer search and wins the level in {{ int $lv.par }} slides. You may find a shorter one.{{ end }} Slide in this order. The number in brackets is how many moves you have left after the slide.</p>
+  <ol>
+  {{- range $i, $s := $lv.steps }}
+    <li>Slide {{ index $words $s.d }}.
+    {{- if $s.clear }} Clears
+      {{- range $k, $c := $s.clear }}{{ if $k }};{{ end }} {{ range $j, $size := after 1 $c }}{{ if $j }} and {{ end }}{{ int $size }}{{ end }} {{ index $names (int (index $c 0)) }}{{ end }}.
+    {{- else }} Nothing clears yet, but the tiles are now in place.{{ end }} ({{ int $s.left }})</li>
+  {{- end }}
+  </ol>
+  <p>After slide {{ int $lv.par }} the board is empty and the level is cleared.</p>
+
+  <h2>Tips for this level</h2>
+  <ul>
+    <li>You have {{ int $lv.limit }} moves and the solution uses {{ int $lv.par }} slides. Groups give moves back, so the real limit is how well you plan, not the counter.</li>
+    {{- if gt (int $lv.blockers) 0 }}
+    <li>Blockers never move and never clear. A row of tiles stops against a blocker, so use them to line up a color where you want it.</li>
+    {{- end }}
+    {{- if gt (int $lv.sticky) 0 }}
+    <li>A sticky tile stays where it is until a tile next to it clears. Plan a group beside it, or bring tiles of its color next to it so it clears with them.</li>
+    {{- end }}
+    {{- if lt (int $lv.colors) 4 }}
+    <li>With few colors on a small board, look for the slide that puts four of one color in a block. One good slide can finish a color.</li>
+    {{- else }}
+    <li>Finish one color at a time. Tiles of a color that is already gone cannot get in your way later.</li>
+    {{- end }}
+    <li>Three stars need {{ int $lv.par }} slides or fewer, and two stars need {{ int (index $lv.stars 0) }} or fewer. Undo is free, so try a risky slide and take it back.</li>
+  </ul>
+
+  <h2>Play this level</h2>
+  <p><a href="{{ printf "/?mode=slide&level=%d" $n | relURL }}">Play level {{ $n }}</a>. Solved it? Go to the <a href="{{ "/levels/" | relURL }}">list of all levels</a>.</p>
+  <nav class="level-nav" aria-label="Levels">
+    {{- with site.GetPage (printf "/levels/level-%d" (sub $n 1)) }}<a href="{{ .RelPermalink }}" rel="prev">← Level {{ sub $n 1 }}</a>{{ end }}
+    {{- with site.GetPage (printf "/levels/level-%d" (add $n 1)) }}<a href="{{ .RelPermalink }}" rel="next">Level {{ add $n 1 }} →</a>{{ end }}
+  </nav>
+</article>
+{{ end }}

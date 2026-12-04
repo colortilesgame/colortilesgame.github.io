@@ -1,0 +1,11 @@
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--fs-0)/1.6 var(--font)}
+h1,h2,h3{line-height:1.2;text-wrap:balance}
+h1{font-size:var(--fs-3);margin:0 0 var(--space-3);letter-spacing:-.02em}
+h2{font-size:var(--fs-2);margin:var(--space-7) 0 var(--space-3)}
+h3{font-size:var(--fs-1);margin:var(--space-5) 0 var(--space-2)}
+a{color:var(--link);text-underline-offset:.15em}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

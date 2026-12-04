@@ -1,0 +1,3 @@
+{{- if site.Params.ads.enabled -}}
+  {{- errorf "ads.enabled is true, but the ad loader, ad CSS, CMP and CSP domains are not built yet (plan phase D)." -}}
+{{- end -}}

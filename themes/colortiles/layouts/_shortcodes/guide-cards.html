@@ -1,0 +1,7 @@
+{{- with site.GetPage "/guides" -}}
+<ul class="cards">
+{{- range .Pages.ByWeight }}
+<li><h3><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></h3><p>{{ .Description }}</p></li>
+{{- end }}
+</ul>
+{{- end -}}

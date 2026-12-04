@@ -1,0 +1,8 @@
+{{- $ads := site.Params.ads -}}
+{{- $id := .id -}}
+{{- $cfg := index $ads.slots $id -}}
+{{- if and $ads.enabled $cfg $cfg.enabled $cfg.slot -}}
+<div class="ad-slot ad-{{ $id }}" data-ad-slot="{{ $cfg.slot }}" data-ad-format="{{ $cfg.format }}"
+     style="--ad-h-m: {{ $cfg.minheightmobile | default 250 }}px; --ad-h-d: {{ $cfg.minheightdesktop | default 250 }}px;"
+     role="complementary" aria-label="Advertisement"><span class="ad-label">Advertisement</span></div>
+{{- end -}}

@@ -1,0 +1,100 @@
+baseURL = "https://colortilesgame.github.io/"
+locale = "en-US"
+defaultContentLanguage = "en"
+title = "Color Tiles Game – Free Online Tile Matching Puzzle"
+theme = "colortiles"
+enableRobotsTXT = true
+enableGitInfo = false
+disableKinds = ["rss", "taxonomy", "term"]
+timeZone = "UTC"
+
+[pagination]
+  pagerSize = 24
+
+[minify]
+  minifyOutput = true
+  # Inline scripts are hashed for the CSP, so the HTML minifier must not rewrite them.
+  # js.Build still minifies bundled files through its own option.
+  disableJS = true
+  [minify.tdewolff.html]
+    keepDocumentTags = true
+    keepEndTags = true
+    keepQuotes = true
+
+[markup.goldmark.renderer]
+  unsafe = false
+
+[markup.highlight]
+  noClasses = false
+
+[sitemap]
+  changefreq = "weekly"
+  priority = 0.5
+  filename = "sitemap.xml"
+
+[params]
+  brand = "Color Tiles"
+  description = "Play Color Tiles free online. Tap empty squares to clear matching tiles, chain combos and beat the daily puzzle. No download, no sign-up."
+  author = "Color Tiles Team"
+  themeColor = "#4f46e5"
+  defaultOGImage = "img/og-default.png"
+  # REQUIRED before launch: a real inbox that someone reads.
+  contactEmail = "dilamlezju@gmail.com"
+
+  # Ads are OFF. This is the single master switch.
+  [params.ads]
+    enabled = false
+    provider = "adsense"
+    client = ""
+    loadStrategy = "interaction"
+    consentRequired = true
+    [params.ads.slots.home_infeed]
+      enabled = false
+      slot = ""
+      format = "fluid"
+      minHeightMobile = 250
+      minHeightDesktop = 250
+    [params.ads.slots.game_below_board]
+      enabled = false
+      slot = ""
+      format = "rectangle"
+      minHeightMobile = 280
+      minHeightDesktop = 280
+    [params.ads.slots.game_sidebar]
+      enabled = false
+      slot = ""
+      format = "vertical"
+      minHeightDesktop = 600
+    [params.ads.slots.content_inline_1]
+      enabled = false
+      slot = ""
+      format = "fluid"
+      minHeightMobile = 280
+      minHeightDesktop = 280
+    [params.ads.slots.content_inline_2]
+      enabled = false
+      slot = ""
+      format = "fluid"
+      minHeightMobile = 280
+      minHeightDesktop = 280
+    [params.ads.slots.results_card]
+      enabled = false
+      slot = ""
+      format = "rectangle"
+      minHeightMobile = 250
+      minHeightDesktop = 250
+    [params.ads.slots.guide_end]
+      enabled = false
+      slot = ""
+      format = "rectangle"
+      minHeightMobile = 280
+      minHeightDesktop = 280
+    [params.ads.slots.mobile_anchor]
+      enabled = false
+      slot = ""
+      format = "anchor"
+    [params.ads.rewarded]
+      enabled = false
+    [params.ads.interstitial]
+      enabled = false
+      minSecondsBetween = 180

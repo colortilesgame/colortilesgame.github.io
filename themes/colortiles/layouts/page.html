@@ -1,0 +1,10 @@
+{{ define "main" }}
+<article class="wrap prose">
+  <h1>{{ .Title }}</h1>
+  {{ if .Params.updated }}<p class="meta">Last updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time></p>{{ end }}
+  {{ .Content }}
+  {{ if .Params.showEmail }}
+    {{ with site.Params.contactEmail }}<p><a href="mailto:{{ . }}">{{ . }}</a></p>{{ else }}<p>Our contact address will be published here before the game launches.</p>{{ end }}
+  {{ end }}
+</article>
+{{ end }}

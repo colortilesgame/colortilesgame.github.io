@@ -1,0 +1,7 @@
+{{- /* Renders the faq list from the page front matter. The same list feeds the FAQPage JSON-LD. */ -}}
+<div class="faq">
+{{- range .Page.Params.faq }}
+<h3>{{ .q }}</h3>
+<p>{{ .a | markdownify }}</p>
+{{- end }}
+</div>

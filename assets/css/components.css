@@ -1,0 +1,4 @@
+.btn,.theme-toggle{min-height:44px;min-width:44px;padding:0 var(--space-4);border:1px solid var(--border);border-radius:var(--radius-s);background:var(--surface);color:var(--text);font:inherit;cursor:pointer}
+.btn[aria-pressed="true"],.theme-toggle[aria-pressed="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+.btn:disabled{cursor:default;color:var(--text-muted)}
+.btn[aria-pressed="true"]:disabled{color:var(--primary-ink)}

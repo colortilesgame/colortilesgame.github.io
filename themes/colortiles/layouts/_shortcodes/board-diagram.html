@@ -1,0 +1,22 @@
+{{- /* A small board picture. grid: rows split by "|"; "." empty, "x" the tapped square, "1".."6" a tile color.
+       hit: optional "row,col row,col" list of tiles to outline. alt: text alternative. caption: visible caption. */ -}}
+{{- $rows := split (.Get "grid") "|" -}}
+{{- $hits := split (.Get "hit" | default "") " " -}}
+{{- $sym := slice "" "●" "▲" "■" "◆" "★" "✚" -}}
+{{- $step := 44 -}}
+{{- $cols := len (split (index $rows 0) "") -}}
+<figure class="diagram">
+<svg viewBox="0 0 {{ add (mul $cols $step) 4 }} {{ add (mul (len $rows) $step) 4 }}" role="img" aria-label="{{ .Get "alt" }}" focusable="false">
+{{- range $r, $row := $rows -}}
+{{- range $c, $ch := split $row "" -}}
+{{- $x := add (mul $c $step) 4 -}}
+{{- $y := add (mul $r $step) 4 -}}
+{{- if eq $ch "." }}<rect class="d0" x="{{ $x }}" y="{{ $y }}" width="40" height="40" rx="8"/>
+{{- else if eq $ch "x" }}<rect class="dx" x="{{ $x }}" y="{{ $y }}" width="40" height="40" rx="8"/>
+{{- else }}<rect class="d{{ $ch }}{{ if in $hits (printf "%d,%d" $r $c) }} hit{{ end }}" x="{{ $x }}" y="{{ $y }}" width="40" height="40" rx="8"/><text class="ds" x="{{ add $x 20 }}" y="{{ add $y 21 }}" text-anchor="middle" dominant-baseline="central">{{ index $sym (int $ch) }}</text>
+{{- end -}}
+{{- end -}}
+{{- end }}
+</svg>
+{{- with .Get "caption" }}<figcaption>{{ . }}</figcaption>{{ end }}
+</figure>

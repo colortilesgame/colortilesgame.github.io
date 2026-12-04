@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{- $data := index site.Data.levels "color-tiles" -}}
+<div class="wrap prose">
+  {{ partial "breadcrumb.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  <h2>All levels</h2>
+  <ol class="levelgrid">
+    {{- range .Pages.ByWeight }}
+    {{- $lv := index $data.levels (sub (int .Params.level) 1) }}
+    <li><a href="{{ .RelPermalink }}">Level {{ .Params.level }}</a><span>{{ int $lv.cols }}×{{ int $lv.rows }}, {{ int $lv.par }} slides</span></li>
+    {{- end }}
+  </ol>
+</div>
+{{ end }}

@@ -1,0 +1,9 @@
+{{- /* Runtime copy of the Slide levels: only what the game needs (no solutions, no walkthrough steps).
+       The single source is data/levels/color-tiles.json; run `npm run levels` to rebuild it. */ -}}
+{{- $source := index site.Data.levels "color-tiles" -}}
+{{- $list := slice -}}
+{{- range $source.levels -}}
+  {{- $list = $list | append (dict "id" .id "cols" .cols "rows" .rows "limit" .limit "par" .par "stars" .stars "board" .board) -}}
+{{- end -}}
+{{- $res := resources.FromString "games/color-tiles/levels.json" ($list | jsonify) | fingerprint -}}
+{{- return $res -}}

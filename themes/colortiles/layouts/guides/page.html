@@ -1,0 +1,18 @@
+{{ define "main" }}
+<article class="wrap prose">
+  {{ partial "breadcrumb.html" . }}
+  <h1>{{ .Title }}</h1>
+  <p class="meta">By {{ site.Params.author }}. Published <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>. Updated <time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod.Format "January 2, 2006" }}</time>.</p>
+  {{ .Content }}
+  {{ partial "ads/slot.html" (dict "id" "guide_end") }}
+  <aside class="related" aria-labelledby="related-title">
+    <h2 id="related-title">Keep reading</h2>
+    <ul>
+      {{- range where (site.GetPage "/guides").Pages.ByWeight "Permalink" "ne" .Permalink }}
+      <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+      {{- end }}
+      <li><a href="{{ "/" | relURL }}">Play Color Tiles</a></li>
+    </ul>
+  </aside>
+</article>
+{{ end }}

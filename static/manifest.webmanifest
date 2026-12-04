@@ -1,0 +1,19 @@
+{
+  "name": "Color Tiles",
+  "short_name": "Color Tiles",
+  "description": "Free tile matching puzzle: Classic, Zen, Daily, Slide, Sprint 60 and Endless.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f7f8fc",
+  "theme_color": "#4f46e5",
+  "categories": ["games", "puzzle"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "Slide levels", "short_name": "Slide", "url": "/?mode=slide" }
+  ]
+}

@@ -1,0 +1,5 @@
+{{- $init := resources.Get "js/theme-init.js" | fingerprint "sha256" -}}
+{{- $csp := printf "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' '%s'; base-uri 'self'; form-action 'self'" $init.Data.Integrity -}}
+<meta http-equiv="Content-Security-Policy" content="{{ $csp }}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>{{ $init.Content | safeJS }}</script>

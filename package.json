@@ -1,0 +1,29 @@
+{
+  "name": "colortilesgame",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "hugo server",
+    "build": "hugo --gc --minify --cleanDestinationDir",
+    "lint": "markdownlint-cli2 \"content/**/*.md\" \"README.md\"",
+    "check": "node scripts/check-site.mjs && node scripts/check-budget.mjs",
+    "lighthouse": "lhci autorun",
+    "test": "node --test \"tests/*.test.mjs\"",
+    "test:e2e": "node --test --test-concurrency=1 --test-timeout=600000 \"tests/e2e/*.e2e.mjs\"",
+    "sim": "node scripts/sim.mjs",
+    "levels": "node scripts/gen-levels.mjs",
+    "levels:check": "node scripts/gen-levels.mjs --check",
+    "golden": "node tests/make-golden.mjs",
+    "check:launch": "node scripts/check-site.mjs public --launch && node scripts/check-budget.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
+  },
+  "devDependencies": {
+    "@lhci/cli": "^0.15.0",
+    "axe-core": "^4.10.0",
+    "markdownlint-cli2": "^0.23.2",
+    "playwright": "^1.63.0"
+  }
+}

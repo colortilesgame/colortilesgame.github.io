@@ -1,0 +1,117 @@
+/* Color Tiles: layout and game styles. Colors come from tokens.css. Animations use transform and opacity only. */
+.game-head{text-align:center}
+.game-head h1{margin-bottom:var(--space-2)}
+.lede{margin:0 auto var(--space-4);color:var(--text-muted);max-width:40ch}
+.game-shell{display:grid;gap:var(--space-3);max-width:34rem;margin-inline:auto}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+.ct-modes,.ct-controls{display:flex;gap:var(--space-2);justify-content:center}
+.ct-modes{display:grid;grid-template-columns:repeat(3,1fr)}
+.ct-modes .btn{padding-inline:var(--space-2);white-space:nowrap}
+.ct-levelbar{display:grid;grid-template-columns:auto 1fr auto;gap:var(--space-2)}
+.ct-levelbar .btn{padding-inline:var(--space-3)}
+.ct-pad .btn{font-size:var(--fs-1);line-height:1}
+.ct-info{margin:0;text-align:center;color:var(--text-muted);font-size:.9rem;min-height:1.5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.ct-modes .btn,.ct-controls .btn{flex:1}
+.ct-controls{flex-wrap:wrap}
+.ct-controls .btn{padding-inline:var(--space-2);white-space:nowrap}
+
+.ct-hud{display:grid;grid-template-columns:repeat(4,1fr);margin:0;text-align:center;font-variant-numeric:tabular-nums}
+.ct-hud dt{color:var(--text-muted);font-size:.85rem}
+.ct-hud dd{margin:0;font-size:var(--fs-1);font-weight:700}
+.ct-bar{height:6px;border-radius:3px;background:var(--surface-2);overflow:hidden}
+.ct-bar span{display:block;height:100%;background:var(--primary);transform-origin:left center;transition:transform .12s linear}
+[data-low] .ct-bar span{background:var(--danger);animation:ct-pulse .6s ease-in-out infinite alternate}
+
+.ct-stage{position:relative}
+.ct-board{--cols:8;--rows:10;display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--rows),1fr);gap:var(--space-1);aspect-ratio:var(--cols)/var(--rows);padding:var(--space-2);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-m);touch-action:manipulation;-webkit-user-select:none;user-select:none}
+@media (min-width:600px){.ct-board{--cols:10;--rows:8}}
+.ct-board i{background:var(--surface-2);border-radius:22%}
+.ct-row{display:contents}
+.ct-status{margin:0;text-align:center;color:var(--text-muted);min-height:3.2em}
+
+.ct-board{--tile-ink:#fff;contain:layout style} /* a change inside the board never re-lays out the page */
+:root[data-theme="dark"] .ct-board{--tile-ink:#0e1020}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ct-board{--tile-ink:#0e1020}}
+
+.ct-cell{position:relative;min-width:0;min-height:0;padding:0;border:0;border-radius:22%;background:var(--surface-2);color:var(--tile-ink);font:700 clamp(.7rem,3.4vw,1.1rem)/1 var(--font);cursor:pointer;touch-action:manipulation}
+.ct-cell:focus-visible{outline-offset:-3px}
+@media (hover:hover){.ct-cell:not([data-t]):hover{background:var(--border)}}
+.ct-cell[data-t]{background:var(--c);box-shadow:inset 0 -3px 0 rgb(0 0 0/.18);cursor:default}
+.ct-cell[data-t="1"],.ct-cell[data-o="1"]{--c:var(--t1)}
+.ct-cell[data-t="2"],.ct-cell[data-o="2"]{--c:var(--t2)}
+.ct-cell[data-t="3"],.ct-cell[data-o="3"]{--c:var(--t3)}
+.ct-cell[data-t="4"],.ct-cell[data-o="4"]{--c:var(--t4)}
+.ct-cell[data-t="5"],.ct-cell[data-o="5"]{--c:var(--t5)}
+.ct-cell[data-t="6"],.ct-cell[data-o="6"]{--c:var(--t6)}
+
+/* Color-blind symbols: shown by the Settings toggle (class cb on the board) and whenever high contrast is requested.
+   They are drawn as CSS shapes, not text glyphs. Glyph fallback is slow the first time and differs per system,
+   and switching 50 cells at once made one long task. */
+.ct-cell[data-t]::after{content:"";display:none;position:absolute;inset:27%;background:currentColor;pointer-events:none}
+.ct-cell[data-t="1"]::after{border-radius:50%}
+.ct-cell[data-t="2"]::after{clip-path:polygon(50% 6%,96% 92%,4% 92%)}
+.ct-cell[data-t="3"]::after{inset:31%}
+.ct-cell[data-t="4"]::after{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.ct-cell[data-t="5"]::after{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.ct-cell[data-t="6"]::after{clip-path:polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%)}
+.ct-board.cb .ct-cell[data-t]::after{display:block}
+@media (prefers-contrast:more){.ct-cell[data-t]::after{display:block}}
+@media (forced-colors:active){.ct-cell[data-t]::after{background:CanvasText}}
+
+.ct-board.wild .ct-cell:not([data-t]){box-shadow:inset 0 0 0 2px var(--primary)}
+.ct-cell.out::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--c);animation:ct-out .2s var(--ease) forwards}
+.ct-cell.ray-h::before,.ct-cell.ray-v::before{content:"";position:absolute;background:var(--text);opacity:.5;border-radius:2px;animation:ct-ray .16s ease-out forwards}
+.ct-cell.ray-h::before{left:-3px;right:-3px;top:calc(50% - 2px);height:4px}
+.ct-cell.ray-v::before{top:-3px;bottom:-3px;left:calc(50% - 2px);width:4px}
+.ct-cell.origin{box-shadow:inset 0 0 0 3px var(--primary)}
+.ct-cell.miss{box-shadow:inset 0 0 0 3px var(--danger);animation:ct-shake .26s}
+.ct-cell.hint{box-shadow:inset 0 0 0 3px var(--focus);animation:ct-pulse .7s ease-in-out infinite alternate}
+.ct-cell.pop{animation:ct-pop .22s var(--ease)}
+@keyframes ct-out{to{transform:scale(.4);opacity:0}}
+@keyframes ct-ray{from{opacity:.8}to{opacity:0}}
+@keyframes ct-shake{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+@keyframes ct-pop{from{transform:scale(.5);opacity:0}}
+@keyframes ct-pulse{to{opacity:.55}}
+
+.ct-pause{position:absolute;inset:0;z-index:2;display:grid;place-content:center;justify-items:center;gap:var(--space-3);background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-m);font-size:var(--fs-2);font-weight:700}
+.ct-pause p{margin:0}
+.ct-pause .btn{font-size:var(--fs-0);font-weight:400}
+
+.ct-dialog{width:min(92vw,22rem);padding:var(--space-5);border:1px solid var(--border);border-radius:var(--radius-l);background:var(--surface);color:var(--text);text-align:center}
+.ct-dialog::backdrop{background:rgb(14 16 32/.6)}
+.ct-dialog h2{margin:0 0 var(--space-2)}
+.ct-dialog p{margin:0}
+.ct-stars{font-size:var(--fs-2);letter-spacing:.15em;color:var(--focus)}
+.ct-final{font-size:var(--fs-3);font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}
+.ct-best{color:var(--text-muted);margin-bottom:var(--space-3)!important}
+.ct-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-2);margin:0 0 var(--space-3)}
+.ct-stats dt{color:var(--text-muted);font-size:.85rem}
+.ct-stats dd{margin:0;font-weight:700}
+.ct-tip{color:var(--text-muted);margin-bottom:var(--space-4)!important;min-height:1.6em}
+.ct-note{color:var(--text-muted);margin-bottom:var(--space-4)!important}
+.ct-small{color:var(--text-muted);font-size:.9rem;margin-bottom:var(--space-3)!important}
+.ct-primary{width:100%;background:var(--primary);border-color:var(--primary);color:var(--primary-ink);font-weight:700}
+.ct-actions{display:flex;gap:var(--space-2)}
+.ct-actions .btn{flex:1}
+.ct-stack{flex-direction:column;margin-top:var(--space-3)}
+
+.ct-options{list-style:none;margin:var(--space-3) 0;padding:0;display:grid;gap:var(--space-2)}
+.ct-options li{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);text-align:left}
+.btn[role="switch"]{min-width:4.5rem}
+.btn[role="switch"][aria-checked="true"]{background:var(--primary);border-color:var(--primary);color:var(--primary-ink)}
+
+.ct-mini{width:min(100%,14rem);margin:0 auto var(--space-3)}
+.ct-mini .ct-cell:not([data-t]){cursor:default}
+.ct-tut-text{min-height:7.5em;margin-bottom:var(--space-3)!important}
+
+/* Slide mode: plain cells, a focusable board, blockers and sticky tiles. Sticky and blocker are told apart by shape, not color. */
+.ct-board.slide{touch-action:none;cursor:grab}
+.ct-board.slide:focus-visible{outline-offset:3px}
+.ct-board.slide .ct-cell{cursor:inherit}
+.ct-cell[data-w]{background:repeating-linear-gradient(135deg,var(--text-muted) 0 3px,transparent 3px 7px),var(--surface-2);box-shadow:inset 0 0 0 2px var(--text-muted)}
+.ct-cell[data-s]{box-shadow:inset 0 -3px 0 rgb(0 0 0/.18),inset 0 0 0 3px var(--tile-ink)}
+.ct-cell[data-s]::before{content:"";position:absolute;inset:36%;border-radius:50%;border:3px solid var(--tile-ink)}
+.ct-lv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--space-2);margin:var(--space-3) 0;max-height:min(60vh,26rem);overflow:auto}
+.ct-lv{padding-inline:var(--space-1);font-size:.85rem;white-space:nowrap}
+.ct-lv[aria-current]{border-color:var(--primary);box-shadow:inset 0 0 0 2px var(--primary)}
